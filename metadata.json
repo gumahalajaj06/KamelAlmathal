@@ -1,0 +1,6 @@
+{
+  "name": "كَمِّل المَثَل – Kammel Al Mathal",
+  "description": "لعبة الألغاز والأمثال العربية الاحترافية — اختبر ذكاءك وأكمل المثل عبر 500 مرحلة و10 عوالم وأنماط تحدٍ متنوعة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

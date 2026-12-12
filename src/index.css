@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Amiri', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    direction: rtl;
+  }
+
+  body {
+    background-color: #FAF7F0;
+    color: #16122B;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #0B1026;
+    color: #F8F5EE;
+  }
+}
+
+.font-proverb {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D game button press effect */
+.btn-3d {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease;
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+/* Shake animation for wrong answers */
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake-x 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Gentle celebration pop */
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-pop {
+  animation: pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Confetti float */
+@keyframes confetti-burst {
+  0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.1) rotate(180deg); }
+}
+
+.animate-confetti {
+  animation: confetti-burst 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-pop,
+  .animate-confetti {
+    animation: none !important;
+  }
+  .btn-3d {
+    transition: none !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.28);
+  border-radius: 9999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.28);
+}

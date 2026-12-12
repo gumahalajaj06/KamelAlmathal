@@ -1,0 +1,12 @@
+{
+  "appId": "com.gumah.kammelmathal",
+  "appName": "كمل المثل",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
